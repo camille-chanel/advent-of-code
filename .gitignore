@@ -1,0 +1,13 @@
+# Puzzle inputs (Advent of Code asks that these not be shared publicly)
+input.txt
+**/input.txt
+
+# macOS
+.DS_Store
+
+# Compiled binaries and debug symbols
+*.dSYM/
+2*/day*/part_one
+2*/day*/part_two
+*.out
+*.o
