@@ -1,5 +1,5 @@
 /* Advent of Code Day 1 Part 1 
-   Written for C++98 because I cling to the past */
+   Written for C++98 */
 #include <iostream>
 #include <map>
 #include <vector>
@@ -11,15 +11,17 @@ int main() {
     int i;
     vector <int> maxes(3);
 
+    /* Create a map where key = ID, value = count of ID */
     while (cin >> i) {
         it = id_counts.find(i);
-        if (it == id_counts.end()) {
+        if (it == id_counts.end())
             id_counts.insert(make_pair(i, 1));
-        } else {
+        else
             it->second++;
-        }
     }
 
+    /* Time: O(3n)
+    Loop through the map 3 times. Find the max value each time, save, and remove pair. */
     for (i = 0; i < 3; i++) {
         maxes[i] = id_counts.begin()->first;
         int current_max = id_counts.begin()->second;

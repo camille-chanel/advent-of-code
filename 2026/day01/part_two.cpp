@@ -11,6 +11,7 @@ int main() {
     int i;
     vector <int> mins(3);
 
+    /* Same as part 1 */
     while (cin >> i) {
         it = id_counts.find(i);
         if (it == id_counts.end()) {
@@ -20,6 +21,7 @@ int main() {
         }
     }
 
+    /* Same as part 1, just find min values instead of max values. */
     for (i = 0; i < 3; i++) {
         mins[i] = id_counts.begin()->first;
         int current_min = id_counts.begin()->second;
@@ -32,6 +34,6 @@ int main() {
         id_counts.erase(id_counts.find(mins[i]));
     } 
     
-    cout << "the top three inputs are " << mins[0] << " " << mins[1] << " " << mins[2] << endl;
+    cout << "the bottom three inputs are " << mins[0] << " " << mins[1] << " " << mins[2] << endl;
     cout << "multipled together: " << (mins[0] * mins[1] * mins[2]) << endl;
 }
