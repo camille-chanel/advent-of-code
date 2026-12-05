@@ -3,12 +3,12 @@ using namespace std;
 /* R O Y G B V 
    0 1 2 3 4 5 */
 string rearrange_string(string input_string) {
-    string rainbow = "roygbv";
+    string rainbow = "roygbv"; //maybe not needed here idk
     bool reverse = false;
-    int counts[26] = {}; // this is very C lol and honestly i'm like thinking this is wasteful its not 6 hah
+    int counts[26] = {0}; // this is very C lol and honestly i'm like thinking this is wasteful its not 6 hah
     for (int i = 0; i < input_string.size(); i++) {
-        counts[rainbow[i] - 'a']++;
-        cout << rainbow[i] - 'a' << endl;
+        counts[input_string[i] - 'a']++; //had rainbow[i] here whoops
+        cout << input_string[i] - 'a' << endl;
     }
     // messin with the indices is tricky and you gotta compile and check
     // above is good, below is not
