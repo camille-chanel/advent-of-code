@@ -26,13 +26,19 @@ string rearrange_string(string input_string) {
     for (int i = 0; i < rainbow.size(); i++) {
         int current_letter_count = counts[rainbow[i] - 'a'];
         char current_letter = rainbow[i];
-        if ((current_letter_count == 0) || (current_letter_count == 1)) {
-            reverse = true;        
-        }
         new_string.append(current_letter_count, current_letter); //this isn't C-like but oh well, I guess like one modern conv is fine
         cout << "some string test: " << new_string << endl;
+        if ((current_letter_count == 0) || (current_letter_count == 1)) {
+            reverse = true;
+            break; // maybe i don't need reverse var since i'm immediately gonna reverse  
+        }
     }
-    return "";
+    for (int i = rainbow.size() - 1; i > 0; i--) { //you've already tried r no matter what, no need for i >= 0
+        int current_letter_count = counts[rainbow[i] - 'a'];
+        char current_letter = rainbow[i];
+        new_string.append(current_letter_count, current_letter);
+    }
+    return new_string;
 }
 
 int main() {
