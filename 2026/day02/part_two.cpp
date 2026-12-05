@@ -19,7 +19,19 @@ string rearrange_string(string input_string) {
     cout << "# of b's: " << counts['b' - 'a'] << endl;
     cout << "# of v's: " << counts['v' - 'a'] << endl;
 
-
+    // go thru the string "rainbow", forwards, printing/appending to a new string
+    // until you hit a letter that has a count of 0 or 1,
+    // then start going thru "rainbow" in reverse
+    string new_string;
+    for (int i = 0; i < rainbow.size(); i++) {
+        int current_letter_count = counts[rainbow[i] - 'a'];
+        char current_letter = rainbow[i];
+        if ((current_letter_count == 0) || (current_letter_count == 1)) {
+            reverse = true;        
+        }
+        new_string.append(current_letter_count, current_letter); //this isn't C-like but oh well, I guess like one modern conv is fine
+        cout << "some string test: " << new_string << endl;
+    }
     return "";
 }
 
