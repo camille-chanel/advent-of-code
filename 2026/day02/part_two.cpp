@@ -27,6 +27,17 @@ string rearrange_string(string input_string) {
         int current_letter_count = counts[rainbow[i] - 'a'];
         char current_letter = rainbow[i];
         new_string.append(current_letter_count, current_letter); //this isn't C-like but oh well, I guess like one modern conv is fine
+        // i needed to reset any letter's counts that i appended to zero
+        // because if go backwards i may count them again 
+        // (i took r into consideration, skipping it (i > 0 down there) but not the rest
+        // HMMM with the additional of the one line below, now it's too low 
+        counts[rainbow[i] - 'a'] = 0;
+        // ^ adding this line went from distance = 169 to distance = 83. Right answer is 103.
+        // string was: rrroooyyygggbbbvvvvvvbbbgggyyyooo (169)
+        // versus    : rrroooyyygggbbbvvv (83) <- this but dist wrong
+        //             ^ this second string is correct, the input is roygbv x 3
+        //               the distances for the other examples still work
+        //                   since now the string should be right, move onto the dist formula
         cout << "some string test: " << new_string << endl;
         if ((current_letter_count == 0) || (current_letter_count == 1)) {
             reverse = true;
