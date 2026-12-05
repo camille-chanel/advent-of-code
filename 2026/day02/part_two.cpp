@@ -2,8 +2,25 @@
 using namespace std;
 /* R O Y G B V 
    0 1 2 3 4 5 */
-int rearrange_string(int input_string) {
-    
+string rearrange_string(string input_string) {
+    string rainbow = "roygbv";
+    bool reverse = false;
+    int counts[26] = {}; // this is very C lol and honestly i'm like thinking this is wasteful its not 6 hah
+    for (int i = 0; i < input_string.size(); i++) {
+        counts[rainbow[i] - 'a']++;
+        cout << rainbow[i] - 'a' << endl;
+    }
+    // messin with the indices is tricky and you gotta compile and check
+    // above is good, below is not
+    cout << "# of r's: " << counts['r' - 'a'] << endl;
+    cout << "# of o's: " << counts['o' - 'a'] << endl;
+    cout << "# of y's: " << counts['y' - 'a'] << endl;
+    cout << "# of g's: " << counts['g' - 'a'] << endl;
+    cout << "# of b's: " << counts['b' - 'a'] << endl;
+    cout << "# of v's: " << counts['v' - 'a'] << endl;
+
+
+    return "";
 }
 
 int main() {
@@ -25,4 +42,6 @@ int main() {
 
     input = "vrvbvg"; // actually let's make this a function - 
     // rearrange input string, and then call what we did last time
+    string new_input = rearrange_string(input);
+    cout << "new input = " << new_input << endl;
 }
