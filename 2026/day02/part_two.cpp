@@ -41,6 +41,25 @@ string rearrange_string(string input_string) {
     return new_string;
 }
 
+// taken from part 1
+int calc_distance(string rearranged_str) {
+    string rainbow = "roygbv";
+    int distance = 0;
+    int pos = 0;
+    
+    for (int i = 0; i < rearranged_str.size(); i++) { // i is position in input string
+        for (int j = 1; j < rainbow.size() + 1; j++) { // j is # of places moved, min 1 max 6
+            pos = (pos + 1) % rainbow.length();  
+            if (rearranged_str[i] == rainbow[pos]) { // if the input character matches
+                distance += j;
+                break;
+            }
+       }
+    }
+    cout << "distance is " << distance << endl;
+    return distance;
+}
+
 int main() {
     // ex rybryb
     //   re-arrange to rrbbyy and dist 32
@@ -58,8 +77,11 @@ int main() {
     string rainbow = "roygbv";
     string input;
 
-    input = "vrvbvg"; // actually let's make this a function - 
+    cin >> input;
+    //input = "vrvbvg"; // actually let's make this a function - 
     // rearrange input string, and then call what we did last time
     string new_input = rearrange_string(input);
     cout << "new input = " << new_input << endl;
+    int dist = calc_distance(new_input);
+    cout << "DISTANCE = " << dist << endl;
 }
