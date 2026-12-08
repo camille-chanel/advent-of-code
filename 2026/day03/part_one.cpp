@@ -31,12 +31,12 @@ int main() {
     /* the amount of indentations makes me cringe */
     for (int i = 0; i < total_rows - 1; i++) {
         for (int j = 0; j < row_length - 1; j++) {
-            if (input[i][j] == '#') {
-                for (int dist = 1; (dist + j) < row_length; dist++) {
+            if (input.at(i).at(j) == '#') {
+                for (int dist = 1; (dist + j) < row_length && (dist + i) < total_rows; dist++) {
                     // check out of bounds of dist
-                    if ((input[i][j + dist]        == '#') &&
-                        (input[i + dist][j]        == '#') &&
-                        (input[i + dist][j + dist] == '#')) {
+                    if ((input.at(i).at(j + dist)        == '#') &&
+                        (input.at(i + dist).at(j)        == '#') &&
+                        (input.at(i + dist).at(j + dist) == '#')) {
                             count++;
                     }
                 }

@@ -6,16 +6,11 @@ int count_squares_normally(vector < vector <bool> > my_input) {
     int count = 0;
     int total_rows = my_input.size();
     int row_length = my_input[0].size();
-    //cout << total_rows << endl;
-    //cout << row_length << endl;
 
-    for (int i = 0; i < total_rows; i++) {
-        for (int j = 0; j < row_length; j++) {
-            if (!my_input[i][j]) { //breaks on my_input[2][0]
-                cout << "my_input[" << i;
-                cout << "][" << j << "] is " << my_input[i][j] << endl;
+    for (int i = 0; i < total_rows - 1; i++) {
+        for (int j = 0; j < row_length - 1; j++) {
+            if (!my_input[i][j]) //breaks on my_input[2][0]
                 continue;
-            }
             for (int dist = 1; (dist + j) < row_length; dist++) {
                 if ((my_input[i][j + dist]) &&
                     (my_input[i + dist][j]) &&
