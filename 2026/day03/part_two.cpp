@@ -9,9 +9,9 @@ int count_squares_normally(vector < vector <bool> > my_input) {
 
     for (int i = 0; i < total_rows - 1; i++) {
         for (int j = 0; j < row_length - 1; j++) {
-            if (!my_input[i][j]) //breaks on my_input[2][0]
+            if (!my_input[i][j])
                 continue;
-            for (int dist = 1; (dist + j) < row_length; dist++) {
+            for (int dist = 1; (dist + j) < row_length && (dist + i < total_rows); dist++) {
                 if ((my_input[i][j + dist]) &&
                     (my_input[i + dist][j]) &&
                     (my_input[i + dist][j + dist])) {
@@ -25,7 +25,24 @@ int count_squares_normally(vector < vector <bool> > my_input) {
 
 int count_squares_diagonal(vector < vector <bool> > my_input, int offset) {
     //probably needs to be recursive, call with offset of 1, 2, ... Num_rows - 1
-    return 0;
+    int count = 0;
+    int total_rows = my_input.size();
+    int row_length = my_input[0].size();
+    
+    for (int i = 0; i < total_rows - 1; i++) {
+        for (int j = 0; j < row_length - 1; j++) {
+            if (!my_input[i][j])
+                continue;
+            for (int dist = 1; (dist + j) < row_length && (dist + i < total_rows); dist++) {
+                if ((my_input[i + offset][j + dist]) &&
+                    (my_input[i + dist][j - offset]) &&
+                    (my_input[i + dist + offset][j + dist - offset])) {
+                        count++;
+                }
+            }
+        }
+    }
+    return count;
 }
 
 int main() {
@@ -43,6 +60,10 @@ int main() {
     }
 
     int reg_count  = count_squares_normally(input);
-    int diag_count = count_squares_diagonal(input, 0);
+    int diag_count = 0;
+    for (int i = 0; i < input.size() - 1; i++) {
+        diag_count += count_squares_diagonal(input, 0);
+    }
+    //int diag_count = count_squares_diagonal(input, 0);
     cout << "count = " << reg_count + diag_count << endl;
 }
